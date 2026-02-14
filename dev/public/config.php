@@ -1,11 +1,11 @@
 <?php
 $hostname = "localhost";
-$con_username = "CSAI";
+$con_username = "csai";
 $con_password = "12345";
-$dbname = "csaidb";
+$dbname = "user_registration";
 
 // Create connection
-$conn = mysqli_connect($hostname, $con_username, $dbname);
+$conn = mysqli_connect($hostname, $con_username, $con_password, $dbname);
 
 // Check connection
 if (mysqli_connect_errno()) {

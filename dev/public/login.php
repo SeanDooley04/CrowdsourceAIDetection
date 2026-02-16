@@ -4,21 +4,28 @@ require_once 'config.php';
 $message = "";
 $toastClass = "";
 
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
-
+    $hash = '';
     // Prepare and execute
-    $stmt = $conn->prepare("SELECT password FROM users WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $stmt->store_result();
+    $sql = "SELECT * FROM users WHERE email='$email'";
+    $result = $conn->query($sql);
+    if ($result->num_rows > 0) {
+    // Loop through each row of data
+    while($row = $result->fetch_assoc()) {
+        // Assign data to PHP variables
+        $hash = $row["password"];
+    }
+    } else {
+        echo "0 results";
+    }
+    
 
-    if ($stmt->num_rows > 0) {
-        $stmt->bind_result($db_password);
-        $stmt->fetch();
+    if ($result->num_rows > 0) {
 
-        if (password_verify($password, $db_password)) {
+        if (password_verify($password, $hash)) {
             $message = "Login successful";
             $toastClass = "bg-success";
             // Start the session and redirect to the dashboard or home page
@@ -39,7 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conn->close();
 }
 
-include("login.html");
+//include("login.html");
+echo $hash;
+echo $password;
 
 
 ?>

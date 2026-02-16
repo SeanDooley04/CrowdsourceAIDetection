@@ -1,3 +1,23 @@
+<?php
+session_start();
+
+if (isset($_SESSION['email'])) {
+    include("config.php");
+    $email = $_SESSION['email'];
+    $sql = "SELECT username FROM users WHERE email='$email'";
+    $result = $conn->query($sql);
+    if ($result->num_rows > 0) {
+    // Loop through each row of data
+    while($row = $result->fetch_assoc()) {
+        // Assign data to PHP variables
+        $username = $row["username"];
+        echo "Welcome back, '$username'<br>";
+    }
+    } else {
+    echo "0 results";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

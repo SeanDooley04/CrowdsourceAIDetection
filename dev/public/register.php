@@ -39,7 +39,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conn->close();
 }
 if($message == "Account created successfully"){
-    header("Location: index.html");
+    session_start();
+    $_SESSION['email'] = $email;
+    header("Location: index.php");
     exit();
 }
 include("register.html");

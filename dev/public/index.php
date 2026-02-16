@@ -47,9 +47,15 @@ if (isset($_SESSION['email'])) {
 
         <div class="bg-white/80 backdrop-blur-xl border border-gray-200 rounded-3xl p-8 shadow-2xl shadow-indigo-500/10">
             <div class="text-center text-sm text-gray-600 pt-2">
-                    <a href="login.html" class="font-bold text-gray-900 underline decoration-indigo-500 underline-offset-4 hover:text-indigo-600">Log In</a>
-					<a href="register.html" class="font-bold text-gray-900 underline decoration-indigo-500 underline-offset-4 hover:text-indigo-600">Sign Up</a>
-            </div>
+                <?php
+                if (!isset($_SESSION['email'])) {
+                    echo "<a href='login.html' class='font-bold text-gray-900 underline decoration-indigo-500 underline-offset-4 hover:text-indigo-600'>Log In</a>  ";
+					echo "<a href='register.html' class='font-bold text-gray-900 underline decoration-indigo-500 underline-offset-4 hover:text-indigo-600'>Sign Up</a>  ";
+                }else{
+                    echo "<a href='logout.php' class='font-bold text-gray-900 underline decoration-indigo-500 underline-offset-4 hover:text-indigo-600'>Log out</a>";
+                }
+                ?>
+                </div>
         </div>
     </div>
 </body>
